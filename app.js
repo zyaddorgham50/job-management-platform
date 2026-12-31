@@ -304,7 +304,7 @@
     if (diff <= 0) return 'today';
     if (diff === 1) return 'yesterday';
     if (diff < 7) return diff + ' days ago';
-    if (diff < 30) return Math.floor(diff / 7) + ' weeks ago';
+    if (diff < 30) { var wk = Math.floor(diff / 7); return wk + (wk === 1 ? ' week ago' : ' weeks ago'); }
     return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
   }
   function moneyish(text) { return esc(text); }
